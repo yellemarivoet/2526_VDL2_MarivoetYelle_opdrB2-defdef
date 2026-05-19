@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIEW/FINDER #01 | Yelle Marivoet</title>
+    
+    <style>
+    
+        :root {
+            --bg-color: #161616;
+            --text-color: #e4e4e4;
+            --accent-color: #a0a0a0;
+            --shear-angle: -13.14deg;
+            --main-font: "halyard-display", sans-serif;
+            
+            --home-bg: url("../B2/img/def/bewerkt/JET foto 3.png");
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--main-font);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            background-attachment: fixed;
+        }
+
+     
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(22,22,22,0.9), rgba(22,22,22,0));
+            backdrop-filter: blur(2px);
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            transform: skewX(var(--shear-angle));
+            text-transform: uppercase;
+        }
+
+        nav .links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            margin-left: 2rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover { color: #fff; transform: translateY(-1px); }
+
+        .shear-text {
+            display: inline-block;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        
+        header {
+            padding: 140px 10% 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            align-items: flex-start;
+            
+          
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), var(--home-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .intro-box {
+            max-width: 550px;
+            margin: 60px 0;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: white;
+            font-weight: 300;
+        }
+
+        .intro-box p { margin-bottom: 2rem; }
+
+       
+        #werk {
+            background-color: var(--bg-color);
+            padding: 160px 0 100px 0;
+            min-height: auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hover-zone {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 15%;
+            z-index: 50;
+            cursor: pointer;
+        }
+        .hover-zone.left { left: 0; cursor: w-resize; }
+        .hover-zone.right { right: 0; cursor: e-resize; }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 1.1s cubic-bezier(0.19, 1, 0.22, 1);
+            gap: 80px;
+            will-change: transform;
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            transition: all 0.8s ease;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0.1;
+            transform: scale(0.9) grayscale(1);
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: scale(1) grayscale(0);
+        }
+
+        .carousel-item img {
+            height: 65vh;
+            width: auto;
+            display: block;
+            border: 1px solid #2a2a2a;
+            object-fit: contain;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .caption {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            transform: skewX(var(--shear-angle));
+            color: var(--accent-color);
+            opacity: 0;
+            transition: opacity 0.6s ease 0.3s;
+            border-left: 1px solid #444;
+            padding-left: 20px;
+            letter-spacing: 2px;
+        }
+
+        .carousel-item.active .caption { opacity: 1; }
+
+        /* QUOTE SECTIE MET WITTE LIJN */
+        .quote-section {
+            min-height: auto;
+            padding: 100px 10%;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quote-container {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+            padding-bottom: 40px;
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #fff;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+        }
+
+        /* MAKING OF SECTIE (VERTICALE TITEL) */
+        #making-of {
+            background-color: var(--bg-color);
+            padding: 100px 10%;
+        }
+
+        .making-of-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .title-col h2 {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            color: #fff;
+            letter-spacing: 4px;
+        }
+
+        .making-of-content h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .making-of-text {
+            margin-bottom: 4rem;
+        }
+
+        /* EXPOSITIE SECTIE */
+        #over { background-color: #1d1d1d; padding: 140px 10%; }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            margin-top: 60px;
+            align-items: start;
+        }
+
+        #over p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+        }
+
+        .mockup-image { 
+            width: 100%; 
+            filter: grayscale(100%) contrast(1.1); 
+            border: 1px solid #333;
+            transition: filter 0.5s ease;
+        }
+        
+        .mockup-image:hover { filter: grayscale(0%); }
+
+        /* FOOTER & SPONSORS */
+        .colophon-footer {
+            background-color: #111;
+            padding: 80px 10% 40px 10%;
+            border-top: 1px solid #222;
+        }
+
+        .colophon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .colophon-item h4 {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .colophon-item p {
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: var(--accent-color);
+        }
+
+        .sponsor-section {
+            margin-top: 40px;
+            border-top: 1px solid #222;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .sponsor-section h4 {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .sponsor-logos a img {
+            height: 40px;
+            width: auto;
+            filter: grayscale(100%) brightness(0.8);
+            transition: all 0.4s ease;
+            opacity: 0.6;
+        }
+
+        .sponsor-logos a:hover img {
+            filter: grayscale(0%) brightness(1);
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        .colophon-bottom {
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid #222;
+            padding-top: 30px;
+            margin-top: 40px;
+        }
+
+        .colophon-bottom .copyright {
+            font-size: 0.6rem;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .making-of-grid { grid-template-columns: 1fr; gap: 40px; }
+            .title-col h2 { writing-mode: horizontal-tb; transform: rotate(0deg); }
+            .content-grid { grid-template-columns: 1fr; gap: 40px; }
+            .carousel-item img { height: 45vh; }
+            nav { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VIEW/FINDER #01</div>
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#werk">Werk</a>
+            <a href="#over">Expositie</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <h1 class="shear-text" style="font-size: clamp(2rem, 5vw, 4rem);">VIEW/ FINDER #01</h1>
+        <div class="intro-box">
+             <p><strong><b>A tribute to Dirk Braeckman</b><br>By Yelle Marivoet</p></strong>
+             <br>
+             <p>VIEW/FINDER #01 is voor mij niet zomaar het vastleggen van een mediafeit. Ik wilde dat beeld niet simpelweg kopiëren, maar er mijn eigen draai aan geven. Wat je hier ziet is geen verslag, maar mijn persoonlijke vertaling van een gebeurtenis, gevormd door de keuzes die ik onderweg heb gemaakt.</p>
+             <p>Tijdens dit proces heb ik me laten inspireren door het werk van Dirk Braeckman. Ik ben diep in zijn wereld gedoken: de manier waarop hij kaderingen kiest, zijn gebruik van korrel, grijstinten en die rauwe focus op textuur. Ik heb zijn technieken niet letterlijk overgenomen, maar ze gebruikt als een gids voor mijn eigen verhaal over verlies en leegte. De rust en het ritme in zijn foto's hielpen mij om de juiste sfeer voor mijn beelden te vinden.</p>
+             <p>Diezelfde aandacht zit ook in de lay-out van dit boekje. Ik heb gezocht naar een balans tussen beeld, tekst en witruimte om de juiste leeservaring neer te zetten. Door te spelen met de volgorde van de foto's en de grootte van de beelden, probeer ik je mee te nemen door de leegte die achterblijft.</p>
+             <p>Dit boekje is het resultaat van een zoektocht waarbij alles: het nieuws, de fotografie en het ontwerp samenkomen in één verhaal.</p>
+        </div>
+    </header>
+
+    <section id="werk">
+        <div class="carousel-container">
+            <div class="hover-zone left" id="zone-left"></div>
+            <div class="hover-zone right" id="zone-right"></div>
+            <div class="carousel-track" id="track">
+                <a href="html/Foto 1.html" class="carousel-item active"><img src="img/def/bewerkt/JET foto 1.png" alt="Fragment I"><div class="caption">Untitled (Fragment I)</div></a>
+                <a href="html/Foto 2.html" class="carousel-item"><img src="img/def/bewerkt/JET foto 4.png" alt="Trace II"><div class="caption">Untitled (Trace II)</div></a>
+                <a href="html/Foto 3.html" class="carousel-item"><img src="img/def/bewerkt/JET foto 2.png" alt="Presence III"><div class="caption">Untitled (Presence III)</div></a>
+                <a href="html/Foto 4.html" class="carousel-item"><img src="img/def/bewerkt/JET foto 3.png" alt="The Void IV"><div class="caption">Untitled (The Void IV)</div></a>
+                <a href="html/Foto 5.html" class="carousel-item"><img src="img/def/bewerkt/JET foto 5.png" alt="Shadow V"><div class="caption">Untitled (Shadow V)</div></a>
+                <a href="html/Foto 6.html" class="carousel-item"><img src="../../Visual designLab 2" alt="Absence VI"><div class="caption">Untitled (Absence VI)</div></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-section">
+        <div class="quote-container">
+            <p class="quote-text">“ Het beeld moet kunnen ademen.“</p>
+            <span class="quote-author">Dirk Braeckman</span>
+        </div>
+    </div>
+
+    <section id="making-of">
+        <div class="making-of-grid">
+            <div class="title-col">
+                <h2 class="shear-text" style="font-size: 2.5rem;">The Making Of</h2>
+            </div>
+            <div class="making-of-content">
+                <div class="making-of-text">
+                    <h2>Onderzoek & Beeldtaal</h2> <br>
+                    <p>Mijn reeks vertrekt vanuit een mediafeit over de fysieke sporen van verlies. In plaats van dat beeld gewoon over te nemen, ben ik gaan zoeken naar een minder voor de hand liggende manier om die leegte en de spanning errond vast te leggen. Ik wilde niet alleen het eindbeeld van een verlaten kamer tonen, maar ook wat eraan voorafgaat, wat de media niet laat zien. De stilte die daar hangt. Het gevoel dat er nog iets is, ook al is het weg. Het gaat voor mij over het tastbaar maken van wat er niet meer is.
+<br> <br>
+Binnen die leegte zit ook een meer persoonlijke laag. Deze reeks vangt voor mij de tactiele verstilling van een liefde die kantelt. Waar de eerste maanden nog baden in een soort vanzelfsprekende intimiteit, sluipt er stilaan iets anders binnen. Iets dat niet meteen zichtbaar is, maar wel voelbaar wordt. De gordijnen, het licht, de ruimte beginnen die spanning mee te dragen. Wat eerst bescherming lijkt, wordt stilaan een soort masker waarachter het bedrog zich verschuilt.
+<br><br>
+In mijn beeldanalyse kwam ik al snel uit bij het werk van Dirk Braeckman. Zijn beelden hebben iets zwaars en traags, met diepe grijstinten en een korrel die bijna voelbaar is. Ook zijn kadrering, direct en soms bijna hard, heeft me beïnvloed. Ik heb dat niet letterlijk proberen overnemen, maar wel gebruikt als een manier om anders te kijken. Trager. Meer gericht op licht en schaduw, en hoe die een ruimte kunnen innemen. Ik ben mijn beelden beginnen herleiden tot de essentie en heb de ruis net toegelaten in plaats van weggewerkt.
+<br><br>
+Tijdens het fotograferen ben ik gaan experimenteren met onderbelichting en scherpte. Ik zocht naar beelden die een beetje wringen, close-ups van oppervlakken waar de tijd zichtbaar op zit, en ruimere beelden waarin je voelt dat er iemand ontbreekt. Beelden waarin iets kantelt, zonder dat je exact ziet wanneer. Het breekpunt zelf blijft vaag, verstopt in korrel en grijs.
+<br><br>
+In de selectie heb ik vooral gekeken naar welke beelden het juiste gewicht hadden. Zo is de reeks stap voor stap gegroeid tot iets waarin niet alles wordt uitgesproken, maar wel voelbaar is. Een traag, bijna chronologisch proces van verlies, waarin de kijker zelf de leegtes tussen de beelden en de schaduwen invult.</p>
+                </div>
+                <div class="making-of-text">
+                    <h2>Concept & Vormgeving</h2> <br>
+                    <p>De reeks draait rond het idee van aanwezigheid door afwezigheid. Wat achterblijft als iemand er niet meer is, maar ook wat al begint te verdwijnen terwijl iemand er nog wél is. Niet letterlijk, maar in sporen. Een gordijn, een lege hoek, een muur, dingen die plots iets beginnen dragen. Ik wilde tonen wat meestal buiten beeld blijft, en zo het thema verlies dichter en menselijker maken, zonder in clichés te vallen.
+<br><br>
+Ik heb bewust gekozen voor zwart-wit en een heel beperkt palet van grijzen. Door kleur weg te laten, verschuift de aandacht naar contrast, korrel en compositie. De beelden worden daardoor harder en directer. De korrel voelt voor mij als iets dat vervaagt, zoals herinneringen dat doen, maar ook als iets dat verbergt. Het laat niet alles zien, en net daardoor blijft er spanning.
+<br><br>
+De afwisseling tussen close-ups en ruimere beelden zorgt voor een ritme in de reeks. Je beweegt als kijker tussen detail en leegte, tussen iets heel dichtbij en iets dat afstand creëert. Tussen wat zichtbaar is en wat verborgen blijft. Zo probeer ik dat kantelmoment niet letterlijk te tonen, maar wel voelbaar te maken.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="over">
+        <h2> Expositie </h2>
+        <div class="content-grid">
+            <div class="text-col">
+                <p>Voor de presentatie in het FOMU heb ik gekozen voor een opstelling die de kijker dwingt om fysiek stil te staan bij de leegte. De selectie bestaat uit zes beelden, variërend in 2 verschillende formaten waarbij de hoogte altijd gelijk blijft. De beelden vormen samen een ritme. Centraal in de opstelling hangt het kantel punt binnenin mijn verhaal. Dit beeld versterkt het gevoel van een sluier waar je als bezoeker doorheen moet kijken.</p>
+                <p>Rondom dit centrale stuk heb ik de overige vijf beelden geplaatst. Door te spelen met de hoogte en de tussenruimte tussen de kaders, ontstaat er een bewuste sequentie. De witruimte op de muur is hierbij net zo belangrijk als de foto’s zelf, het geeft de beelden de nodige ademruimte en symboliseert de stilte van het verhaal. Zo hangt het laatste beeld verder van de rest omdat er een gevoel van leegte is tussen gekomen. De materiaalkeuze is sober gehouden, passend bij de diepe grijstinten en de korrel van het werk, waardoor de focus volledig bij de ervaring van de toeschouwer ligt.</p>
+            </div>
+            <div class="img-col">
+                <img src="img/def/fomu3 mockup-Hersteld lelijk.png" alt="Expo Mockup" class="mockup-image">
+            </div>
+        </div>
+    </section>
+
+    <footer class="colophon-footer" id="contact">
+        <div class="colophon-grid">
+            <div class="colophon-item">
+                <h4>Contact & Ontwerp</h4>
+                <p><strong>Yelle Marivoet</strong><br>Visual Designlab 2<br>GDM - AP Hogeschool</p>
+            </div>
+            <div class="colophon-item">
+                <h4>Locatie</h4>
+                <p>Campus Ellermanstraat<br>Antwerpen, België</p>
+            </div>
+            <div class="colophon-item">
+                <h4>Typografie</h4>
+                <p>Halyard Display</p>
+            </div>
+        </div>
+
+      <div class="sponsor-section">
+    <h4>Met dank aan:</h4>
+
+    <div class="sponsor-logos">
+        <a href="https://www.knack.be/" target="_blank" rel="noopener noreferrer">
+            <img src= "img/FOMU_Logo_CMYK_BLACK.ai" alt="FOMU">
+        </a>
+
+        <a href="https://www.fomu.be/" target="_blank" rel="noopener noreferrer">
+            <img src= "img/A_logo_Zwart.ai" alt="Antwerpen">
+        </a>
+
+        <a href="https://www.canon.be/" target="_blank" rel="noopener noreferrer">
+            <img src="img/KNACK-CMYK-zwart.pdf" alt="Knack">
+        </a>
+    </div>
+</div>
+        <div class="colophon-bottom">
+            <div class="copyright">© 2025 - 2026 Yelle Marivoet — Visual Designlab 2</div>
+        </div>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const track = document.getElementById('track');
+        const slides = document.querySelectorAll('.carousel-item');
+        let scrollInterval;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentIndex) slide.classList.add('active');
+            });
+            const activeSlide = slides[currentIndex];
+            let offset = 0;
+            for (let i = 0; i < currentIndex; i++) {
+                offset += slides[i].offsetWidth + 80; 
+            }
+            const centerPoint = offset + (activeSlide.offsetWidth / 2);
+            track.style.transform = `translateX(calc(50vw - ${centerPoint}px))`;
+        }
+
+        function moveSlide(direction) {
+            let nextIndex = currentIndex + direction;
+            if (nextIndex >= 0 && nextIndex < slides.length) {
+                currentIndex = nextIndex;
+                updateSlides();
+            } else {
+                clearInterval(scrollInterval);
+            }
+        }
+
+        const handleHover = (direction) => {
+            moveSlide(direction);
+            clearInterval(scrollInterval);
+            scrollInterval = setInterval(() => moveSlide(direction), 1400); 
+        };
+
+        document.getElementById('zone-left').addEventListener('mouseenter', () => handleHover(-1));
+        document.getElementById('zone-left').addEventListener('mouseleave', () => clearInterval(scrollInterval));
+        document.getElementById('zone-right').addEventListener('mouseenter', () => handleHover(1));
+        document.getElementById('zone-right').addEventListener('mouseleave', () => clearInterval(scrollInterval));
+
+        window.addEventListener('load', updateSlides);
+        window.addEventListener('resize', updateSlides);
+    </script>
+</body>
+</html>

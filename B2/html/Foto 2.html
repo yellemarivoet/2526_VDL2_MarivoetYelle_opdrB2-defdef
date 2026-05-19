@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail | VIEW/FINDER #01</title>
+    
+    <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --main-font: "halyard-display", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--main-font);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+        }
+
+        .back-nav {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            z-index: 100;
+        }
+
+        .back-nav a {
+            text-decoration: none;
+            color: #888;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400; /* Medium of Regular uit de Halyard familie */
+            transition: color 0.3s;
+        }
+
+        .back-nav a:hover { color: #000; }
+
+        .page-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .image-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5% 10%;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%);
+        }
+
+        .image-title {
+            margin-top: 24px;
+            font-size: 0.75rem;
+            color: #666;
+            align-self: flex-start;
+            width: 100%;
+            max-width: 480px;
+            font-weight: 300; /* Light variant van Halyard */
+            letter-spacing: 0.05em;
+        }
+
+        .text-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10%;
+            border-left: 1px solid #f2f2f2;
+        }
+
+        .text-content {
+            max-width: 320px;
+        }
+
+        .text-content p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300; /* Sluit aan bij de lichte, redactionele stijl */
+            color: #1a1a1a;
+        }
+
+        @media (max-width: 900px) {
+            .page-spread { grid-template-columns: 1fr; overflow-y: auto; height: auto; }
+            body { overflow: auto; }
+            .text-side { border-left: none; padding: 40px 10% 100px 10%; }
+            .image-side { padding: 100px 10% 20px 10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="back-nav">
+        <a href="../index.html"> <h3>← Terug naar reeks </h3></a>
+    </nav>
+
+    <main class="page-spread">
+        <section class="image-side">
+            <div class="image-container">
+                <img src="../../Foto's/def/bewerkt/JET foto 4.png" alt="Beeld">
+            </div>
+            <div class="image-title">
+Untitled (Trace II)
+			</div>
+        </section>
+
+        <section class="text-side">
+            <div class="text-content">
+                <p>
+                    In dit beeld sluipt de eerste verstilling binnen. De focus verschuift naar de textuur en de korrel, waarbij de fysieke aanwezigheid van de ander subtiel begint te vervagen in de grijstinten.
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

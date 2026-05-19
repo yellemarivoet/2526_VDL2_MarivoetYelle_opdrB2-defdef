@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIEW/FINDER #01 | Yelle Marivoet</title>
+    
+    <style>
+        /* Importeren van Halyard Display via Adobe Fonts of lokale hosting */
+        /* Let op: zorg dat je de link van Adobe Fonts hierboven plaatst indien nodig */
+        
+        :root {
+            --bg-color: #1a1a1a; /* Donkere basis voor Braeckman sfeer */
+            --text-color: #f4f4f4;
+            --accent-color: #bcbcbc;
+            --shear-angle: -13.14deg;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "halyard-display", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVIGATIE */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(26,26,26,1), rgba(26,26,26,0));
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transform: skewX(var(--shear-angle));
+        }
+
+        nav a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        /* TYPOGRAFIE & SHEAR */
+        .shear-text {
+            display: inline-block;
+            transform: skewX(var(--shear-angle));
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        /* SECTIES */
+        header, section {
+            padding: 120px 10% 60px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        header {
+            text-align: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(40,40,40,1) 0%, rgba(26,26,26,1) 100%);
+        }
+
+        .intro-box {
+            max-width: 600px;
+            margin: 40px 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--accent-color);
+        }
+
+        /* FOTOREEKS (WERK) */
+        #werk {
+            background-color: #1a1a1a;
+        }
+
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 150px;
+            margin-top: 80px;
+        }
+
+        .photo-item {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .photo-item img {
+            width: 100%;
+            filter: grayscale(100%) contrast(1.1);
+            transition: filter 0.6s ease;
+        }
+
+        .photo-item img:hover {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .caption {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            max-width: 400px;
+            border-left: 1px solid var(--accent-color);
+            padding-left: 20px;
+            color: var(--accent-color);
+        }
+
+        /* OVER (PROCES & EXPO) */
+        #over {
+            background-color: #222;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .mockup-image {
+            width: 100%;
+            filter: grayscale(100%);
+            border: 1px solid #333;
+        }
+
+        /* CONTACT */
+        #contact {
+            text-align: center;
+            align-items: center;
+            min-height: 50vh;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            header, section { padding: 100px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DIRK BRAECKMAN</div>
+        <div class="links">
+            <a href="#werk">Werk</a> &nbsp; 
+            <a href="#over">Over</a> &nbsp; 
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <h1 class="shear-text" style="font-size: 3rem;">VIEW/FINDER #01</h1>
+        <div class="intro-box">
+            <p>Een eerbetoon aan de beeldtaal van Dirk Braeckman. Mijn persoonlijke vertaling van een mediafeit, gevormd door de zoektocht naar verlies en de stilte die achterblijft.</p>
+        </div>
+    </header>
+
+    <section id="werk">
+        <h2 class="shear-text">De Reeks</h2>
+        <div class="gallery">
+            <article class="photo-item">
+                <img src="img/beeld1.jpg" alt="Fragment I">
+                <p class="caption"><strong>Untitled (Fragment I)</strong> — Een scherpe blik op de buitenkant van een voorwerp. Het gaat over hoe dichtbij een herinnering kan voelen.</p>
+            </article>
+
+            <article class="photo-item">
+                <img src="img/beeld2.jpg" alt="Trace II">
+                <p class="caption"><strong>Untitled (Trace II)</strong> — Een spel tussen licht en diepe schaduw. Een zoektocht naar wat iemand achterlaat.</p>
+            </article>
+
+            <article class="photo-item">
+                <img src="img/beeld3.jpg" alt="Presence III">
+                <p class="caption"><strong>Untitled (Presence III)</strong> — In de verstilde beelden lopen grijstinten en licht rustig in elkaar over. Een sluier over het gemis.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="over">
+        <h2 class="shear-text">Over het traject</h2>
+        <div class="content-grid">
+            <div>
+                <p>Tijdens dit proces onderzocht ik de beeldtaal van <strong>Dirk Braeckman</strong>: de kadrering, de korrel en de rauwe focus op textuur. Zijn technieken vormden de gids voor mijn eigen verhaal over leegte.</p>
+                <p>Voor de presentatie in het FOMU dwing ik de kijker om fysiek stil te staan. De witruimte op de muur is hierbij net zo belangrijk als de foto’s zelf; het symboliseert de stilte van het verhaal.</p>
+            </div>
+            <div>
+                <img src="img/mockup.jpg" alt="Expo Mockup" class="mockup-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="shear-text">Contact</h2>
+        <p>Yelle Marivoet</p>
+        <p style="font-size: 0.9rem; color: var(--accent-color);">Bachelor Grafische en Digitale Media<br>AP Hogeschool Antwerpen</p>
+    </section>
+
+    <footer>
+        <p>© 2025-2026 — Visual Designlab 2 — VIEW/FINDER #01</p>
+    </footer>
+
+</body>
+</html>
